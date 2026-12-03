@@ -1,0 +1,69 @@
+/* 여러 화면이 함께 쓰는 판 조각: 카드 얼굴, 값 강조, 등급 별, 안내 말풍선 */
+
+.sh-ol { text-shadow: var(--px) 0 0 var(--c-void), calc(-1 * var(--px)) 0 0 var(--c-void), 0 var(--px) 0 var(--c-void), 0 calc(-1 * var(--px)) 0 var(--c-void); }
+
+/* ── 값 강조 ── */
+.sh-vtext { text-wrap: pretty; }
+.sh-val { color: var(--t-gold); }
+.sh-val-up { white-space: nowrap; }
+.sh-val-up > span { margin: 0 0.15em; color: var(--t-dim); }
+.sh-val-from { color: var(--t-faint); text-decoration: line-through; text-decoration-thickness: max(1px, calc(var(--px) * 0.5)); }
+
+/* ── 등급 별 ── */
+.sh-stars { display: inline-flex; gap: 0; }
+.sh-star-new { animation: sh-star 0.7s steps(2, jump-none) infinite; }
+@keyframes sh-star { from { filter: brightness(1.6) drop-shadow(0 0 var(--px) #fff6c0); } to { filter: none; } }
+
+/* ── 카드 얼굴 ── */
+.sh-cardface { --sc: var(--t-main); --sc2: var(--sc); display: flex; flex-direction: column; align-items: center; gap: calc(2 * var(--px)); min-width: 0; text-align: center; font: var(--fs-sm)/var(--lh-sm) var(--ff-sm); }
+.sh-card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); align-self: stretch; min-height: var(--lh-sm); }
+.sh-card-kind { color: var(--t-dim); }
+.sh-badge { padding: 0 calc(3 * var(--px)); background: var(--c-inset); color: var(--t-main); white-space: nowrap; box-shadow: 0 0 0 var(--px) var(--c-void); }
+.sh-badge-new { background: #2b5a2a; color: #d9ffc8; }
+.sh-badge-up { background: #6a4a08; color: #ffe9a8; }
+.sh-badge-fusion { background: linear-gradient(90deg, var(--sc) 50%, var(--sc2) 50%); color: var(--c-void); text-shadow: 0 0 var(--px) #fff8; }
+.sh-card-art { position: relative; display: grid; place-items: center; padding: var(--px) 0; }
+.sh-card-art > .ts-icon:not(.sh-card-parent) { filter: drop-shadow(0 calc(2 * var(--px)) 0 rgba(8, 4, 14, 0.6)); }
+.sh-card-parent { position: absolute; top: 50%; opacity: 0.85; }
+.sh-card-parent-a { right: calc(100% - 2 * var(--px)); transform: translateY(-50%) rotate(-8deg); }
+.sh-card-parent-b { left: calc(100% - 2 * var(--px)); transform: translateY(-50%) rotate(8deg); }
+.sh-card-name { color: var(--sc); font: var(--fs-lg)/var(--lh-lg) var(--ff-lg) !important; text-shadow: 0 var(--px) 0 var(--c-void); text-wrap: balance; }
+.sh-card-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(1 * var(--px)) calc(4 * var(--px)); }
+.sh-school { display: inline-flex; align-items: center; gap: calc(2 * var(--px)); white-space: nowrap; }
+/* 효과 글은 돌판에 판 홈처럼 한 단 낮게 둔다. 줄 사이를 한 점 띄우고, 값은 금색에 아래 그림자를 넣어 새긴 듯 도드라지게 한다 */
+.sh-card-desc { align-self: stretch; margin-top: calc(2 * var(--px)); padding: calc(3 * var(--px)) calc(4 * var(--px)) calc(4 * var(--px)); background: rgba(8, 4, 14, 0.38); box-shadow: inset 0 var(--px) 0 rgba(0, 0, 0, 0.55), inset 0 calc(-1 * var(--px)) 0 rgba(255, 244, 220, 0.07); color: var(--t-main); line-height: calc(var(--lh-sm) + var(--px)); text-align: left; }
+.sh-card-desc .sh-val { text-shadow: 0 var(--px) 0 var(--c-void); }
+.sh-card-ability { align-self: stretch; color: var(--c-blade-hi); text-align: left; }
+.sh-card-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(2 * var(--px)); }
+.sh-tag { padding: 0 calc(3 * var(--px)); background: rgba(13, 8, 22, 0.55); color: var(--t-dim); white-space: nowrap; }
+.sh-tag-class { color: var(--t-main); }
+.sh-card-flavor { color: #d8b98e; }
+.sh-card-foot { display: flex; align-items: center; justify-content: center; gap: var(--gap); margin-top: auto; padding-top: calc(2 * var(--px)); }
+.sh-cardface-compact { gap: var(--px); }
+.sh-cardface-compact .sh-card-name { font: var(--fs-md)/var(--lh-md) var(--ff-md) !important; }
+
+/* 카드 테두리: 계열 틀, 융합은 금빛 틀 */
+.sh-card { position: relative; border: 0 solid transparent; padding: calc(11 * var(--px)) calc(10 * var(--px)) calc(12 * var(--px)); }
+.sh-card-blade { border-image: var(--sk-panel-card-blade); }
+.sh-card-splat { border-image: var(--sk-panel-card-splat); }
+.sh-card-fire { border-image: var(--sk-panel-card-fire); }
+.sh-card-frost { border-image: var(--sk-panel-card-frost); }
+.sh-card-storm { border-image: var(--sk-panel-card-storm); }
+.sh-card-vine { border-image: var(--sk-panel-card-vine); }
+.sh-card-fusion { border-image: var(--sk-panel-card-runeword); }
+.sh-card-fusion::before { content: ''; position: absolute; left: calc(12 * var(--px)); right: calc(12 * var(--px)); top: calc(3 * var(--px)); height: calc(3 * var(--px)); background: linear-gradient(90deg, var(--sc) 50%, var(--sc2) 50%); box-shadow: 0 0 0 var(--px) var(--c-void); pointer-events: none; }
+
+/* ── 안내 말풍선 ── */
+.sh-tut { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(2 * var(--px)) calc(5 * var(--px)); max-width: min(100%, calc(30 * var(--fs-md))); padding: calc(5 * var(--px)) calc(9 * var(--px)); border: 0 solid transparent; border-image: var(--sk-panel-parchment); color: var(--t-paper); pointer-events: none; animation: sh-tut 0.18s steps(3, jump-none); }
+/* 본문은 손을 받지 않는다. 그 아래의 전투 입력(터치 단추·클릭)이 그대로 눌린다. 단추만 누를 수 있다(B10) */
+.sh-tut-acts { pointer-events: auto; }
+.sh-tut-text { flex: 1 1 calc(12 * var(--fs-md)); min-width: 0; text-align: left; text-wrap: pretty; }
+.sh-tut-keys { display: inline-flex; flex-wrap: wrap; gap: calc(2 * var(--px)); }
+.sh-tut-keys:empty { display: none; }
+.sh-tut-acts { display: inline-flex; gap: calc(3 * var(--px)); margin-left: auto; }
+.sh-tut-btn { min-height: max(var(--touch), calc(14 * var(--px))); padding: 0 calc(4 * var(--px)); color: var(--t-paper-dim); font: var(--fs-sm)/var(--lh-sm) var(--ff-sm); text-decoration: underline; text-underline-offset: calc(2 * var(--px)); }
+.sh-tut-btn:hover { color: #7a1f1a; }
+.sh-tut-ok { color: #7a1f1a; text-decoration: none; padding: 0 calc(6 * var(--px)); background: rgba(122, 31, 26, 0.14); }
+.sh-tut-done { opacity: 0.85; }
+.sh-tut-done .sh-tut-text { text-decoration: line-through; text-decoration-color: rgba(58, 31, 34, 0.5); }
+@keyframes sh-tut { from { transform: translateY(calc(4 * var(--px))); opacity: 0; } }
